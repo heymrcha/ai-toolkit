@@ -109,4 +109,4 @@
   - Claude Code on the web: 세션에서 `/memory`로 저장소의 `CLAUDE.md`와 `AGENTS.md`가 로딩되는 것을 사용자가 확인했다.
   - Codex Cloud: 적용 중인 지침을 보여 주는 공식 명령이 없어 동작으로 확인했다. 영어로 작업을 요청해도 응답과 커밋 메시지가 한국어였다(`AGENTS.md`의 커뮤니케이션 규칙이 반영됨).
 - 확인 방법: Claude Code는 `/memory`를 쓴다. Codex Cloud는 영어로 작업을 요청해 응답이 한국어인지 보고, `git log -1 --format='%s%n%an <%ae>'`로 커밋 메시지와 작성자를 확인한다.
-- 주의: Codex Cloud는 커밋 작성자를 GitHub 계정의 실제 이메일로 기록한다. 클라우드 작업 공간에는 저장소별 noreply 설정이 없기 때문이다. public 저장소에서 쓰기 전에 대책을 적용한다(미결, `docs/decisions.md` 참고).
+- 주의: Codex Cloud는 커밋 작성자를 GitHub 계정의 실제 이메일로 기록한다. 클라우드 작업 공간에는 저장소별 noreply 설정이 없기 때문이다. 대책: Codex Cloud 환경을 만들 때 시작 스크립트에 `git config --global user.email "24947897+heymrcha@users.noreply.github.com"`을 넣는다. 안전장치로 GitHub 계정의 이메일 비공개와 노출 push 차단을 켜 둔다.
