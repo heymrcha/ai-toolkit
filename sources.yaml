@@ -78,6 +78,22 @@ claude_plugins:
       app-stack: Clerk·Netlify 전제. 스택이 맞는 제품에서만 프로젝트 범위로 설치 (marketplace는 같은 SHA로 선언)
       work-humanizer: 제품 개발과 무관하고 문서 작성 시 원치 않게 실행될 수 있음
     note: ~/workspace/plugins-marketplace의 프로젝트 범위 설치 6종과 marketplace 선언은 제거함
+  - name: pm-product-discovery, pm-product-strategy, pm-execution, pm-market-research, pm-data-analytics, pm-go-to-market, pm-marketing-growth
+    marketplace: pm-skills
+    repo: phuryn/pm-skills
+    version: v2.3.0
+    sha: 9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef
+    license: MIT
+    scope: user
+    tier: tier3-batch
+    installed: 2026-12-15
+    install: claude plugin marketplace add "phuryn/pm-skills#<sha>" --scope user && claude plugin install <name>@pm-skills --scope user
+    review: 문서(md)만 설치됨. Hook·MCP·실행 스크립트 없음 (저장소의 Python 3개는 검증·테스트용으로 Plugin에 포함되지 않음)
+    excluded:
+      pm-ai-shipping: product-engineering의 ai-shipping으로 이전된 안내용 껍데기
+      pm-toolkit: 이력서·NDA·개인정보처리방침·문법 점검으로 제품 개발과 거리가 있음
+    overlap: beachhead-segment, competitor-analysis, growth-loops, market-segments, value-proposition은 product@product-engineering과 같은 이름. product 쪽(더 새로운 판)을 우선 사용
+    note: Codex에도 같은 SHA로 설치 (codex_plugins 참고)
 
 codex_plugins:
   - name: openai-bundled, openai-primary-runtime 계열
@@ -90,6 +106,15 @@ codex_plugins:
     marketplace: devfast
     tier: tier2-pinned
     note: Codex에서는 비활성화 상태
+  - name: pm-product-discovery, pm-product-strategy, pm-execution, pm-market-research, pm-data-analytics, pm-go-to-market, pm-marketing-growth
+    marketplace: pm-skills
+    repo: phuryn/pm-skills
+    version: v2.3.0
+    sha: 9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef
+    tier: tier3-batch
+    installed: 2026-12-15
+    install: codex plugin marketplace add phuryn/pm-skills --ref <sha> && codex plugin add <name>@pm-skills
+    note: Codex는 명령(/write-prd 등)을 source-command-* Skill로 변환해 로딩함. Claude Code와 SHA를 함께 올린다
 
 skills:
   - name: card-news-generator
