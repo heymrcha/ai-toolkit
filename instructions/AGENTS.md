@@ -51,6 +51,7 @@ Claude Code와 Codex가 함께 따르는 전역 지침이다. 제품별 지침�
 
 - 작업 목적에 필요한 Skills만 골라 쓴다. 전역에 설치되어 있다고 항상 쓰는 것은 아니다.
 - 역할이 겹치는 Skills를 동시에 실행하지 않는다.
+- 역할이 겹치는 Skills의 주력과 보조는 ~/ai-toolkit/docs/skills-roles.md를 따른다.
 
 ## 외부 자산
 
