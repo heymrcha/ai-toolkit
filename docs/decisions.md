@@ -48,3 +48,5 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - Harness 검증(대화형, 저장소 규칙을 프롬프트로 알려 주지 않음): `.claude/agents/` 2개, `.claude/skills/` 3개를 만들고, `CLAUDE.md`는 `# Claude 전용` 영역 아래에만 호출 조건과 변경 이력을 추가했다. `AGENTS.md`는 바꾸지 않았고, `.gitignore`에는 `_workspace/`만 추가했다. 생성된 Skill은 `AGENTS.md`의 명령 표를 읽고, 고위험 변경은 PR에서 Codex 교차 검증을 받도록 안내한다. 템플릿 규칙만으로 의도대로 동작함을 확인했다.
 - Harness는 대화형이 아닌 실행(`claude -p`)에서는 `.claude/` 보호 경로 때문에 파일을 만들지 못한다. 제품에서 Harness를 쓸 때는 대화형 세션에서 실행한다.
 - 교차 검증 PR 흐름 검증 (`heymrcha/sample#1`, 병합 없이 닫음): Claude Code가 todos migration과 RLS를 구현하고 PR 템플릿을 채웠다. Codex(`codex exec -s read-only`)가 1차 검증에서 "테이블 권한이 기본 설정에 의존함(주요)"을 실제로 찾아냈고, 수정 후 재검증에서 통과했다. 두 결과 모두 PR 댓글로 남기고 본문에 조치를 기록했다. 절차는 `docs/product-setup.md`에 정리했다.
+- 클라우드 지침 로딩 검증: Claude Code on the web은 `/memory`로 저장소 `CLAUDE.md`·`AGENTS.md` 로딩을 확인했다(사용자 확인). Codex Cloud는 영어 요청에도 한국어 응답과 한국어 커밋 메시지를 내서 저장소 `AGENTS.md`가 적용됨을 확인했다. 클라우드 커밋은 push하지 않았다.
+- 발견(미결): Codex Cloud의 커밋 작성자 이메일이 noreply가 아니라 GitHub 계정의 실제 개인 이메일이다. public 저장소에서 Codex Cloud로 커밋하기 전에 대책을 정한다.
