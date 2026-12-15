@@ -138,6 +138,16 @@ codex_plugins:
     installed: 2026-12-15
     install: codex plugin marketplace add mattpocock/skills --ref <sha> && codex plugin add mattpocock-skills@mattpocock
     note: Codex는 자동 실행 가능한 11개만 모델에 노출하고, 직접 호출 전용 16개는 설치만 됨
+  - name: diagram-design
+    marketplace: diagram-design
+    repo: cathrynlavery/diagram-design
+    version: 2.6.192
+    sha: 8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
+    license: MIT
+    tier: tier2-pinned
+    installed: 2026-12-15
+    install: codex plugin marketplace add cathrynlavery/diagram-design --ref <sha> && codex plugin add diagram-design@diagram-design
+    note: 공식 .codex-plugin 정의 사용. Hook·MCP 없음(export는 Python 스크립트 실행). Claude Code와 SHA를 함께 올린다
 
 skills:
   - name: card-news-generator
@@ -158,6 +168,6 @@ skills:
     tier: tier3-batch
   - name: design-gym
     path: ~/ai-toolkit/local/skills/design-gym
-    linked_from: ~/.claude/skills/design-gym
+    linked_from: [~/.claude/skills/design-gym, ~/.agents/skills/design-gym]
     source: 파일 직접 다운로드 (원본 저장소 없음, 라이선스 미확인)
     tier: local

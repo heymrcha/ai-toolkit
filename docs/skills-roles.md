@@ -11,7 +11,8 @@
 | PM Skills (`pm-*` 7종) | O | O (명령은 `source-command-*` Skill로 변환) |
 | Skills for Real Engineers (`mattpocock-skills`) | O | O (직접 호출 전용 16개는 이름으로 호출) |
 | Product Engineering (`product`, `ai-shipping`, `agent-teams`) | O | X |
-| Harness, feature-dev, frontend-design, skill-creator, diagram-design | O | X |
+| Diagram Design (`diagram-design`), Design Gym (`design-gym`) | O | O (Design Gym은 Claude 기준으로 쓰여 있고, 보고서 자동 열기는 Codex 샌드박스에서 막힐 수 있음) |
+| Harness, feature-dev, frontend-design, skill-creator | O | X |
 | 기본 명령 `/code-review`, `/security-review` | O | X (Codex는 자체 `/review`) |
 
 Codex가 교차 검증을 맡을 때는 Codex에서 쓸 수 있는 Skill만 기준으로 삼는다.

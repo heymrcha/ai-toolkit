@@ -89,3 +89,4 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - 설계 문서 3개의 요구사항을 현재 상태와 대조했다. 지침 체계, 기존 지침 폐기, 제품 템플릿, 교차 검증, 버전 기록, Git 관리는 충족했다.
 - 미흡 사항: Codex 작업 폴더 신뢰, 클라우드 Skills 재현, Design Gym·Diagram Design의 Codex 미지원, whiteboard·diagram-design marketplace SHA 미고정, 월간 점검 알림 부재, 샌드박스 보류, 데스크톱 앱 로컬 세션 미확인.
 - Codex 작업 폴더 신뢰: `~/ai-toolkit`과 `~/My-Product/sample`을 신뢰 목록에 추가했다. 새 제품은 저장소마다 정확한 경로로 추가한다. 새 세션 검증: 두 폴더는 `workspace-write`(네트워크 꺼짐), 신뢰하지 않은 `~/My-Product`는 `read-only`로 시작했다.
+- Codex 공통 Skills: Diagram Design을 Codex에도 공식 Codex Plugin으로 설치하고 Claude Code와 같은 SHA(`8a6398c`)에 고정했다. Design Gym은 원본(`local/`)을 그대로 두고 `~/.agents/skills/design-gym`에 symlink를 걸었다. 새 Codex 세션의 Skill 목록에 `diagram-design:diagram-design`과 `design-gym`이 모두 나타났다.
