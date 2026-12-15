@@ -86,6 +86,11 @@
 - Claude Code: 대화형이면 `/memory`. headless면 제품 폴더에서 `command claude -p "ok"`를 실행한 뒤 `~/.claude/projects/<경로>/` 최신 jsonl의 `attachment.type == "instructions"` 항목에서 `files` 목록을 본다. `CLAUDE.md`와 import된 `AGENTS.md`가 있어야 한다. HTML 주석은 제거되어 기록되지 않는다.
 - Codex: 제품 폴더에서 `codex exec "ok"`를 실행한 뒤 `~/.codex/sessions/YYYY/MM/DD/` 최신 rollout에서 제품 제목과 `core-source: ai-toolkit <sha>`를 찾는다.
 
+## Harness 사용
+
+- 대화형 세션에서 `/harness:harness`를 실행한다. `claude -p`에서는 `.claude/` 보호 경로 때문에 파일을 만들지 못한다.
+- 결과는 `.claude/agents/`, `.claude/skills/`, `CLAUDE.md`의 `# Claude 전용` 영역, `.gitignore`의 `_workspace/`에만 남아야 한다. `AGENTS.md`를 고치려 하면 거절하고 이유를 확인한다.
+
 ## 클라우드 세션
 
 - Claude Code on the web과 Codex Cloud는 저장소의 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`만 읽는다고 보고 준비한다. 로컬의 `~/.claude`, `~/.codex`, symlink된 Skills는 쓸 수 없다.
