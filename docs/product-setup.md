@@ -11,6 +11,12 @@
 - 템플릿(`templates/product/`)을 복사하고, 핵심 지침을 동기화하고, `git init`과 첫 커밋을 만든다.
 - 커밋 이메일은 GitHub noreply 주소로 저장소마다 설정한다.
 - GitHub 원격 생성과 push는 하지 않는다. 공개 범위(public/private)를 정한 뒤 따로 진행한다.
+- Codex 신뢰 목록에는 추가하지 않는다. Codex로 이 저장소에서 파일을 고치려면 `~/.codex/config.toml`에 저장소 루트를 정확한 경로로 추가한다. 신뢰는 하위 폴더로 이어지지 않으므로 `~/My-Product`나 홈 폴더를 등록하지 않는다. 신뢰하지 않은 저장소에서 Codex는 읽기 전용으로 시작하고, 저장소의 `.codex/` 설정과 Hook을 읽지 않는다.
+
+  ```toml
+  [projects."/Users/<사용자>/My-Product/<제품명>"]
+  trust_level = "trusted"
+  ```
 
 만든 뒤 `AGENTS.md`에서 채울 것:
 
