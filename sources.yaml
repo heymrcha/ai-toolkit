@@ -52,6 +52,17 @@ claude_plugins:
     scope: user
     tier: tier2-pinned
     note: autoUpdate=false. settings의 source.ref 고정은 미적용 (marketplace 재등록 필요)
+  - name: harness
+    marketplace: harness-marketplace
+    repo: revfactory/harness
+    version: 2.1.0
+    sha: 92d9f1b29e7af81acebf51a9fcd1832e739a1414
+    scope: user
+    tier: tier2-pinned
+    installed: 2026-12-15
+    install: claude plugin marketplace add "revfactory/harness#<sha>" --scope user && claude plugin install harness@harness-marketplace --scope user
+    review: Hook·MCP·스크립트 없음. 문서형 Skill 2개(harness, evolve). 제품의 .claude/agents, .claude/skills, CLAUDE.md에만 기록
+    note: Claude Code 전용. 릴리스 태그가 없어 plugin.json 2.1.0 기준. 릴리스 커밋 928de2c 이후 변경은 문서용 영상 1개뿐
   - name: product, ai-shipping, agent-teams, agent-harness, app-stack, work-humanizer
     marketplace: product-engineering
     repo: phuryn/product-engineering
