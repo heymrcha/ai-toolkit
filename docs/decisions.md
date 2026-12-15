@@ -53,3 +53,10 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - 클라우드 커밋 이메일 대책(사용자 적용): Codex Cloud 환경 시작 스크립트에서 커밋 이메일을 noreply로 지정하고, GitHub 계정의 이메일 비공개와 노출 push 차단을 켰다. 새 클라우드 작업에서 작성자 이메일이 noreply로 기록되는 것을 확인했다(사용자 확인). 제품마다 Codex Cloud 환경을 만들 때 시작 스크립트를 같이 넣는다.
 - `heymrcha/sample`은 다음 검증용으로 남긴다.
 - 8단계 검증을 마쳤다.
+
+## 2026-12-15: 권한 설정 정비
+
+- Claude Code: `claude` alias의 `--allow-dangerously-skip-permissions`를 비활성화하고 `skipDangerousModePermissionPrompt`를 지웠다. `Shift+Tab` 실수로 확인 없이 모든 권한 검사를 끄는 상태에 들어가지 않게 하기 위해서다. 기본 모드 `auto`는 유지한다. 모든 검사를 꺼야 하면 `command claude --dangerously-skip-permissions`로 명시해 실행한다.
+- Claude Code: `permissions.deny`에 인증정보 파일(`~/.ssh`, Codex 인증, Slack webhook, `~/.claude.json`, gh, Supabase)과 `.env`, `.env.*` 읽기 차단을 넣었다. auto 모드 분류기와 별개로 규칙으로 막는다. `.env.example`도 막히므로 필요하면 사용자가 직접 연다. 스크립트가 파일을 직접 여는 경우는 막지 못하므로 샌드박스(A3)를 따로 검토한다.
+- Codex: `~/Downloads` 신뢰 항목을 지웠다. 내려받은 파일의 `.codex/` 설정과 Hook이 실행되지 않게 하기 위해서다.
+- 새 세션 검증: 새 zsh에서 `claude`가 alias 없이 실행 파일로 잡히고, 새 Claude 세션이 `.env` 읽기를 권한 설정으로 거부했으며, Codex는 수정한 설정으로 정상 실행됐다.
