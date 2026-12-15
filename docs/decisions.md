@@ -47,3 +47,4 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - 샘플 검증용 GitHub 비공개 저장소 `heymrcha/sample`을 만들었다. 검증 후 삭제 또는 보관을 정한다.
 - Harness 검증(대화형, 저장소 규칙을 프롬프트로 알려 주지 않음): `.claude/agents/` 2개, `.claude/skills/` 3개를 만들고, `CLAUDE.md`는 `# Claude 전용` 영역 아래에만 호출 조건과 변경 이력을 추가했다. `AGENTS.md`는 바꾸지 않았고, `.gitignore`에는 `_workspace/`만 추가했다. 생성된 Skill은 `AGENTS.md`의 명령 표를 읽고, 고위험 변경은 PR에서 Codex 교차 검증을 받도록 안내한다. 템플릿 규칙만으로 의도대로 동작함을 확인했다.
 - Harness는 대화형이 아닌 실행(`claude -p`)에서는 `.claude/` 보호 경로 때문에 파일을 만들지 못한다. 제품에서 Harness를 쓸 때는 대화형 세션에서 실행한다.
+- 교차 검증 PR 흐름 검증 (`heymrcha/sample#1`, 병합 없이 닫음): Claude Code가 todos migration과 RLS를 구현하고 PR 템플릿을 채웠다. Codex(`codex exec -s read-only`)가 1차 검증에서 "테이블 권한이 기본 설정에 의존함(주요)"을 실제로 찾아냈고, 수정 후 재검증에서 통과했다. 두 결과 모두 PR 댓글로 남기고 본문에 조치를 기록했다. 절차는 `docs/product-setup.md`에 정리했다.
