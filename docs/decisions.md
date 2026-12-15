@@ -60,3 +60,5 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - Claude Code: `permissions.deny`에 인증정보 파일(`~/.ssh`, Codex 인증, Slack webhook, `~/.claude.json`, gh, Supabase)과 `.env`, `.env.*` 읽기 차단을 넣었다. auto 모드 분류기와 별개로 규칙으로 막는다. `.env.example`도 막히므로 필요하면 사용자가 직접 연다. 스크립트가 파일을 직접 여는 경우는 막지 못하므로 샌드박스(A3)를 따로 검토한다.
 - Codex: `~/Downloads` 신뢰 항목을 지웠다. 내려받은 파일의 `.codex/` 설정과 Hook이 실행되지 않게 하기 위해서다.
 - 새 세션 검증: 새 zsh에서 `claude`가 alias 없이 실행 파일로 잡히고, 새 Claude 세션이 `.env` 읽기를 권한 설정으로 거부했으며, Codex는 수정한 설정으로 정상 실행됐다.
+- Codex: 홈 폴더 신뢰 항목도 지웠다. 의도해서 넣은 항목이 아니었고, 홈에서 Codex를 시작하면 홈 전체를 승인 없이 고칠 수 있었기 때문이다. 신뢰는 실제 작업 폴더에만 준다. 홈에서 신뢰를 다시 물으면 수락하지 않는다. 새 세션 검증: 홈에서 시작한 Codex 실행 기록의 sandbox가 `read-only`였다.
+- 알려진 동작: `codex exec`를 표준 입력이 열린 상태로 실행하면 입력을 기다리며 멈출 수 있다. 스크립트에서는 `</dev/null`을 붙인다.
