@@ -84,14 +84,14 @@
 모델에게 어떤 지침이 적용 중인지 묻지 않고, 새 세션의 기록으로 확인한다.
 
 - Claude Code: 대화형이면 `/memory`. headless면 제품 폴더에서 `command claude -p "ok"`를 실행한 뒤 `~/.claude/projects/<경로>/` 최신 jsonl의 `attachment.type == "instructions"` 항목에서 `files` 목록을 본다. `CLAUDE.md`와 import된 `AGENTS.md`가 있어야 한다. HTML 주석은 제거되어 기록되지 않는다.
-- Codex: 제품 폴더에서 `codex exec "ok"`를 실행한 뒤 `~/.codex/sessions/YYYY/MM/DD/` 최신 rollout에서 제품 제목과 `core-source: ai-toolkit <sha>`를 찾는다.
+- Codex: 제품 폴더에서 `codex exec "ok" </dev/null`을 실행한 뒤 `~/.codex/sessions/YYYY/MM/DD/` 최신 rollout에서 제품 제목과 `core-source: ai-toolkit <sha>`를 찾는다.
 
 ## 교차 검증 절차 (Claude Code 구현 → Codex 검증)
 
 1. Claude Code가 브랜치에서 구현하고 PR을 만든다. PR 템플릿의 테스트 결과와 교차 검증 칸을 채운다. 테스트를 못 했으면 못 했다고 적는다.
 2. 제품 폴더에서 Codex를 읽기 전용으로 실행해 PR 변경분을 검토한다.
    ```bash
-   codex exec -s read-only -o <결과 파일> "너는 이 PR의 교차 검증자다. 구현은 Claude Code가 했다. AGENTS.md의 교차 검증 규칙에 따라 'git diff main...<브랜치>'를 독립적으로 검토하라. (요구사항) 파일을 수정하지 말고 판정(통과/수정 필요), 검토 범위, 발견한 문제(심각도·근거 파일과 줄·제안), 확인하지 못한 것을 한국어 마크다운으로 출력하라."
+   codex exec -s read-only -o <결과 파일> "너는 이 PR의 교차 검증자다. 구현은 Claude Code가 했다. AGENTS.md의 교차 검증 규칙에 따라 'git diff main...<브랜치>'를 독립적으로 검토하라. (요구사항) 파일을 수정하지 말고 판정(통과/수정 필요), 검토 범위, 발견한 문제(심각도·근거 파일과 줄·제안), 확인하지 못한 것을 한국어 마크다운으로 출력하라." </dev/null
    ```
 3. 결과를 PR 댓글로 남긴다: `gh pr comment <번호> --body-file <결과 파일>`
 4. 차단·주요 문제는 고치고 같은 방식으로 재검증한 뒤 재검증 결과도 댓글로 남긴다.
