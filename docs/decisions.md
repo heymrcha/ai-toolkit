@@ -43,3 +43,5 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - Codex: 새 세션 rollout에 공통 지침, 제품 지침, `core-source: ai-toolkit 3fc5299`가 기록됨.
 - app-stack 프로젝트 범위 설치: `docs/product-setup.md` 절차대로 같은 SHA 선언 후 설치하니 sample에서만 Skill 12개 로딩, 경고 0건. 다른 폴더에서는 로딩되지 않음. 검증 후 제거함.
 - 발견: shrimp-task-manager MCP의 `DATA_DIR`이 상대 경로여서 세션을 시작한 폴더마다 `shrimp_data/`가 생긴다. 처리 방식은 별도로 정한다.
+- shrimp-task-manager MCP는 사용하지 않으므로 사용자 범위에서 제거했다(설정은 보관소에 백업). 이후 새 세션에서 `shrimp_data/`가 생기지 않음을 확인했다. 기존 `shrimp_data/` 폴더는 지우지 않았다.
+- 샘플 검증용 GitHub 비공개 저장소 `heymrcha/sample`을 만들었다. 검증 후 삭제 또는 보관을 정한다.
