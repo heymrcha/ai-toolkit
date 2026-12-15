@@ -55,7 +55,8 @@ Claude Code와 Codex가 함께 따르는 전역 지침이다. 제품별 지침�
 ## 외부 자산
 
 - 외부 Skills, Scripts, Hooks, MCP, 의존성은 설치 전에 보안, 권한, 호환성을 검토한다.
-- 적용 버전과 Commit SHA를 ~/ai-toolkit/sources.yaml에 기록하고, 자동 업데이트 없이 검토 후 수동으로 갱신한다.
+- 모든 외부 자산의 버전, Commit SHA, 업데이트 등급을 ~/ai-toolkit/sources.yaml에 기록한다.
+- 업데이트는 신뢰도에 따라 나눈다. 공식 marketplace는 자동, Hook·MCP·스크립트를 실행하는 외부 Plugin은 SHA 고정 후 검토해 수동, 문서형 Skills는 SHA 고정 후 월 1회 일괄 점검한다.
 - 외부 원본은 직접 수정하지 않는다. 커스터마이징은 원본과 분리해 관리한다.
 
 ## 시각화와 병렬 작업

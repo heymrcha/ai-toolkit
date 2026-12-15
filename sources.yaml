@@ -1,0 +1,96 @@
+# 외부 자산 목록: 출처, 버전, Commit SHA, 설치 방식, 업데이트 정책
+#
+# 업데이트 등급 (docs/decisions.md 참고)
+#   tier1-auto    : Anthropic/OpenAI 공식 marketplace. 자동 업데이트, 버전만 기록
+#   tier2-pinned  : Hook·MCP·스크립트를 실행하는 외부 Plugin. 자동 업데이트 끔, 검토 후 수동
+#   tier3-batch   : 마크다운 위주 Skills. SHA 고정, 월 1회 정기 점검 후 일괄 업데이트
+#   local         : 라이선스 미확인 등으로 Git 추적에서 제외한 로컬 자산
+
+updated: 2026-12-15
+
+claude_plugins:
+  - name: vercel
+    marketplace: claude-plugins-official
+    repo: anthropics/claude-plugins-official
+    version: 0.56.0
+    sha: 50af4780eed8b2f69bc2290d20c670744f1e739c
+    scope: user
+    tier: tier1-auto
+  - name: feature-dev
+    marketplace: claude-code-plugins
+    repo: anthropics/claude-code
+    version: 1.0.1
+    sha: fa4eb54397ee2faccb6940512a19c017cb1337f3
+    scope: user
+    tier: tier1-auto
+  - name: frontend-design
+    marketplace: claude-code-plugins
+    repo: anthropics/claude-code
+    version: 1.1.1
+    sha: fa4eb54397ee2faccb6940512a19c017cb1337f3
+    scope: user
+    tier: tier1-auto
+  - name: skill-creator
+    marketplace: anthropic-plugin-directory
+    version: 13c93bde72a6-12a7c5cc
+    sha: 13c93bde72a6e3b1d001eab1bec73f9177f4fe1c
+    scope: user
+    tier: tier1-auto
+  - name: whiteboard
+    marketplace: devfast
+    repo: devdotfast/whiteboard
+    version: 0.1.0
+    sha: 5f6de15201b5c6d27c55cf39c254578de24ad33b
+    scope: user
+    tier: tier2-pinned
+    note: autoUpdate=false. settings의 source.ref 고정은 미적용 (marketplace 재등록 필요)
+  - name: diagram-design
+    marketplace: diagram-design
+    repo: cathrynlavery/diagram-design
+    version: 2.6.192
+    sha: 8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
+    scope: user
+    tier: tier2-pinned
+    note: autoUpdate=false. settings의 source.ref 고정은 미적용 (marketplace 재등록 필요)
+  - name: product, ai-shipping, agent-teams, agent-harness, app-stack, work-humanizer
+    marketplace: product-engineering
+    repo: phuryn/product-engineering
+    sha: cea779f703f4d57a54ece91a3b1a03bd96da7555
+    scope: project (~/workspace/plugins-marketplace)
+    tier: tier2-pinned
+    note: 6단계에서 전역 설치 예정
+
+codex_plugins:
+  - name: openai-bundled, openai-primary-runtime 계열
+    tier: tier1-auto
+    note: Codex 앱이 직접 관리. 고정 불가, 버전 기록 대상 아님
+  - name: vercel
+    marketplace: openai-curated
+    tier: tier1-auto
+  - name: whiteboard
+    marketplace: devfast
+    tier: tier2-pinned
+    note: Codex에서는 비활성화 상태
+
+skills:
+  - name: card-news-generator
+    path: ~/.agents/skills/card-news-generator
+    repo: bear2u/my-skills
+    installer: skills CLI (~/.agents/.skill-lock.json)
+    folder_hash: 2a74f4f9a4a0678d20e4894455eeced2020933ae
+    tier: tier3-batch
+  - name: find-skills
+    path: ~/.agents/skills/find-skills
+    repo: vercel-labs/skills
+    installer: skills CLI (~/.agents/.skill-lock.json)
+    folder_hash: eb6a23305aea6e340d14b9de3766e721f9f4861b
+    tier: tier3-batch
+  - name: playwright
+    path: ~/.codex/skills/playwright
+    installer: Codex skill-installer
+    tier: tier3-batch
+  - name: design-gym
+    path: ~/ai-toolkit/local/skills/design-gym
+    linked_from: ~/.claude/skills/design-gym
+    source: 파일 직접 다운로드 (원본 저장소 없음, 라이선스 미확인)
+    tier: local

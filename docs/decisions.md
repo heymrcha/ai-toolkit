@@ -1,0 +1,34 @@
+# 의사결정 기록
+
+docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한다. 새 결정은 아래에 추가한다.
+
+## 2026-12-14 ~ 15: 초기 설계
+
+### 지침 체계
+- 공통 지침의 단일 원본은 `instructions/AGENTS.md`다. `~/.claude/CLAUDE.md`는 `instructions/claude-global.md`(AGENTS.md import + Claude 전용 지침)를, `~/.codex/AGENTS.md`는 `instructions/AGENTS.md`를 가리키는 symlink다.
+- 기존 지침은 계승하지 않고 백업 후 비활성화했다. 백업과 복구 방법: `~/ai-instructions-archive/2026-12-15/MANIFEST.md`
+- Codex 전용 전역 지침은 당분간 두지 않는다. 필요해지면 생성 스크립트 방식으로 바꾼다.
+- 클라우드는 로컬 전역 지침을 읽지 못하므로, AGENTS.md의 `core:begin`~`core:end`(커뮤니케이션, 교차 검증, 보안)를 제품 저장소로 스크립트 동기화한다.
+- `~/.claude/rules/context7.md`는 유용하므로 유지한다. `sequential-thinking` Hook은 제거했다.
+- Claude 자동 메모리와 Codex memories의 처리는 보류한다.
+- `~/workspace/CLAUDE.md` 등 기존 저장소의 지침은 변경하지 않는다.
+- Claude 전용 파일 이름은 `claude-global.md`다. macOS는 대소문자를 구분하지 않아 `claude.md`는 `CLAUDE.md`로 자동 로딩된다.
+
+### 교차 검증
+- 필수 대상과 절차는 `instructions/AGENTS.md`의 "교차 검증" 섹션을 따른다.
+- 핵심 비즈니스 로직은 제품별 AGENTS.md에 기능과 경로로 명시한다.
+- 검증은 병합 전 PR에서 하고 결과를 PR에 기록한다.
+
+### 저장소와 자산
+- `ai-toolkit`은 public 저장소다. 커밋 이메일은 GitHub noreply 주소를 쓴다.
+- 외부 저장소는 `external/`에 clone(Git 제외)하고, 재현 정보는 `sources.yaml`에 둔다. 공식 Plugin 설치 방식이 있으면 우선한다.
+- 라이선스가 없는 자산(design-gym)은 `local/`(Git 제외)에 두고 symlink로 연결한다.
+- Harness v2.1.0은 공식 Plugin으로 Claude Code에만 설치하고 `92d9f1b`에 고정한다. 생성물은 제품 저장소에서 관리한다.
+- Product Engineering은 전역 Plugin으로 설치하고 고정한다.
+
+### 외부 자산 업데이트 정책 (2026-12-15 변경)
+- 처음 합의한 "모두 검토 후 수동"을 신뢰도 기반 3등급으로 바꿨다. 모두 수동은 혼자 운영할 때 검토가 밀려 보안 수정까지 놓치기 쉽기 때문이다.
+  - tier1-auto: Anthropic/OpenAI 공식 marketplace. 자동 업데이트.
+  - tier2-pinned: Hook·MCP·스크립트를 실행하는 외부 Plugin. 자동 업데이트 끔, 검토 후 수동.
+  - tier3-batch: 문서형 Skills. SHA 고정, 월 1회 일괄 점검.
+- `settings.json`의 `extraKnownMarketplaces`에 `autoUpdate`를 명시했다. 외부 marketplace에 `source.ref`(SHA)를 넣으면 기존 등록과 source가 달라져 Plugin이 로딩되지 않으므로, SHA 고정은 marketplace 재등록이 필요하다.
