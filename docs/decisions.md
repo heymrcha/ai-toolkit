@@ -25,6 +25,7 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - 라이선스가 없는 자산(design-gym)은 `local/`(Git 제외)에 두고 symlink로 연결한다.
 - Harness v2.1.0은 공식 Plugin으로 Claude Code에만 설치하고 `92d9f1b`에 고정한다. 생성물은 제품 저장소에서 관리한다.
 - Product Engineering은 전역 Plugin으로 설치하고 고정한다.
+- 제품 저장소는 `~/My-Product/<제품명>/`에 `scripts/new-product.sh`로 만든다. 커밋 이메일은 ai-toolkit과 같은 noreply 주소이고, PR 템플릿에 교차 검증 기록 칸을 둔다. 템플릿 지침 파일은 ai-toolkit 안에서 자동 로딩되지 않도록 `*.template.md`로 보관한다. 절차: `docs/product-setup.md`
 - PM Skills v2.3.0은 7개 Plugin을 Claude Code와 Codex 양쪽에 같은 SHA(`9af7bfd`)로 설치한다. `pm-ai-shipping`(이전 안내용 껍데기)과 `pm-toolkit`(제품 개발과 거리가 있음)은 제외한다. Product Engineering의 `product`와 이름이 같은 Skill 5개는 `product` 쪽을 우선한다.
 - Skills for Real Engineers(`mattpocock/skills`)는 공식 Plugin 방식을 우선해 `external/` clone 대신 Plugin으로 설치한다. Claude Code는 공식 marketplace(tier1-auto, Anthropic 고정 SHA), Codex는 작성자 marketplace v1.3.2 고정(tier3-batch)이다. 두 도구의 버전이 조금 다를 수 있다.
 

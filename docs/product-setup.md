@@ -1,0 +1,85 @@
+# 제품 저장소 시작과 관리
+
+제품 저장소는 `~/My-Product/<제품명>/`에 하나씩 독립된 Git 저장소로 둔다. 상위 `~/My-Product/`의 지침은 자동으로 읽힌다고 가정하지 않는다.
+
+## 새 제품 만들기
+
+```bash
+~/ai-toolkit/scripts/new-product.sh <제품명>
+```
+
+- 템플릿(`templates/product/`)을 복사하고, 핵심 지침을 동기화하고, `git init`과 첫 커밋을 만든다.
+- 커밋 이메일은 GitHub noreply 주소로 저장소마다 설정한다.
+- GitHub 원격 생성과 push는 하지 않는다. 공개 범위(public/private)를 정한 뒤 따로 진행한다.
+
+만든 뒤 `AGENTS.md`에서 채울 것:
+
+1. 제품 개요와 저장소 공개 범위
+2. 기술 스택과 명령 (에이전트가 검증할 때 쓰는 기준)
+3. 핵심 비즈니스 로직의 기능과 경로 (교차 검증 필수 대상)
+
+## 파일 역할
+
+템플릿에서는 `AGENTS.template.md`, `CLAUDE.template.md`로 보관한다. ai-toolkit에서 작업할 때 템플릿이 지침으로 자동 로딩되지 않게 하기 위해서이며, `new-product.sh`가 복사하면서 이름을 바꾼다.
+
+| 파일 | 역할 |
+|---|---|
+| `AGENTS.md` | 제품 지침 원본. Claude Code와 Codex가 함께 읽는다 |
+| `CLAUDE.md` | `@AGENTS.md`와 Claude 전용 영역(Harness 기록 등)만 둔다 |
+| `.github/pull_request_template.md` | 교차 검증 결과를 PR에 기록하는 칸 |
+| `.gitignore` | 비밀정보, 개인 로컬 설정, 빌드 산출물 제외 |
+| `docs/` | 시스템 문서, `adr/`(결정 기록), `diagrams/` |
+
+## 핵심 지침 동기화
+
+`AGENTS.md`의 `core:begin`~`core:end`는 ai-toolkit 공통 지침의 핵심 영역(커뮤니케이션, 교차 검증, 보안)을 복사한 것이다. 클라우드 세션은 로컬 전역 지침을 읽지 못하므로 저장소 안에 둔다. 직접 고치지 않는다.
+
+공통 지침의 핵심 영역을 바꾼 뒤:
+
+```bash
+~/ai-toolkit/scripts/sync-core.sh ~/My-Product/<제품명> --check   # 차이 확인
+~/ai-toolkit/scripts/sync-core.sh ~/My-Product/<제품명>           # 반영
+```
+
+반영한 뒤 제품 저장소에서 커밋한다. 로컬에서는 같은 규칙이 전역 지침과 제품 지침에서 두 번 읽히지만 내용이 같아 충돌하지 않는다.
+
+## 기존 저장소에 적용하기
+
+이미 있는 저장소에는 `new-product.sh`를 쓰지 않는다.
+
+1. 기존 `AGENTS.md`, `CLAUDE.md`, 팀 지침을 확인하고, 바꿀 부분과 영향을 사용자에게 먼저 보고한다. 기존 지침은 임의로 지우지 않는다.
+2. 승인을 받으면 `AGENTS.md`에 아래 두 줄을 넣고 `sync-core.sh`를 실행한다.
+   ```
+   <!-- core:begin (ai-toolkit에서 동기화되는 영역. 직접 수정하지 않는다.) -->
+   <!-- core:end -->
+   ```
+3. `CLAUDE.md`만 있는 저장소는 내용을 `AGENTS.md`로 옮기고 `CLAUDE.md`를 `@AGENTS.md`로 바꿀지 사용자와 정한다.
+
+## 프로젝트 범위 Plugin 설치 (예: app-stack)
+
+전역에 두지 않은 Plugin이 특정 제품에만 필요할 때 쓴다.
+
+1. 제품 스택이 Plugin의 전제와 맞는지 먼저 확인한다. app-stack은 Next.js, Supabase, Clerk, Netlify를 전제로 한다.
+2. 제품 저장소의 `.claude/settings.json`에 marketplace를 **전역과 같은 SHA로** 선언한다. SHA는 `~/ai-toolkit/sources.yaml`의 값을 쓴다. 다르면 marketplace source가 달라져 Plugin이 무시될 수 있다.
+   ```json
+   {
+     "extraKnownMarketplaces": {
+       "product-engineering": {
+         "source": { "source": "github", "repo": "phuryn/product-engineering", "ref": "<sources.yaml의 sha>" },
+         "autoUpdate": false
+       }
+     }
+   }
+   ```
+3. 제품 저장소에서 설치한다.
+   ```bash
+   claude plugin install app-stack@product-engineering --scope project
+   ```
+4. 새 세션에서 로딩을 확인한다: `claude -p "ok" --debug-file <로그>` 후 로그에서 `is ignored|not loaded`가 없고 `Loaded N skills from plugin app-stack`이 있는지 본다.
+5. `.claude/settings.json`을 커밋한다. 클라우드 세션도 이 선언을 쓴다.
+6. 전역 SHA를 올리면 이 선언도 같이 올린다.
+
+## 클라우드 세션
+
+- Claude Code on the web과 Codex Cloud는 저장소의 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`만 읽는다고 보고 준비한다. 로컬의 `~/.claude`, `~/.codex`, symlink된 Skills는 쓸 수 없다.
+- 실제로 무엇이 읽히는지는 8단계 검증 결과로 이 절을 보완한다.
