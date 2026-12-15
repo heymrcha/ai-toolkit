@@ -77,3 +77,9 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - `~/.claude/settings.json`의 `env`에 `VERCEL_PLUGIN_TELEMETRY=off`를 넣어 사용 통계(일일 사용, 버전, 설치 ID, Vercel Skill 이름) 전송을 껐다.
 - 새 세션 검증: Next.js 표시 파일이 있는 폴더에서 주입이 일어났고, 통계 활성 표시 파일(`~/.config/vercel-plugin/active-session.json`)은 지워졌다. 추가한 지침 줄은 Claude 세션 기록과 Codex 실행 기록 모두에서 확인됐다.
 - `shrimp_data` 정리: 자동 생성 링크 파일(`WebGUI.md`)만 있던 9개 폴더를 휴지통으로 옮겼다(이름 `shrimp_data_<원래 위치>`). 작업 기록이 있는 `nextjs-supabase-app`, `notion-cms-project`의 `shrimp_data`는 기록으로 남긴다.
+
+## 2026-12-15: ai-toolkit 공개 전 점검
+
+- 전체 기록 gitleaks 검사, 작성자 이메일(모두 noreply), 개인정보 검색에서 문제가 없었다.
+- `docs/context/` 설계 문서와 `decisions.md`의 샘플 저장소·프로젝트 폴더 이름은 그대로 공개한다.
+- 원격 저장소는 이미 만들어 둔 빈 public 저장소 `heymrcha/ai-toolkit`을 쓴다.
