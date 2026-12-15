@@ -26,6 +26,7 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - Harness v2.1.0은 공식 Plugin으로 Claude Code에만 설치하고 `92d9f1b`에 고정한다. 생성물은 제품 저장소에서 관리한다.
 - Product Engineering은 전역 Plugin으로 설치하고 고정한다.
 - PM Skills v2.3.0은 7개 Plugin을 Claude Code와 Codex 양쪽에 같은 SHA(`9af7bfd`)로 설치한다. `pm-ai-shipping`(이전 안내용 껍데기)과 `pm-toolkit`(제품 개발과 거리가 있음)은 제외한다. Product Engineering의 `product`와 이름이 같은 Skill 5개는 `product` 쪽을 우선한다.
+- Skills for Real Engineers(`mattpocock/skills`)는 공식 Plugin 방식을 우선해 `external/` clone 대신 Plugin으로 설치한다. Claude Code는 공식 marketplace(tier1-auto, Anthropic 고정 SHA), Codex는 작성자 marketplace v1.3.2 고정(tier3-batch)이다. 두 도구의 버전이 조금 다를 수 있다.
 
 ### 외부 자산 업데이트 정책 (2026-12-15 변경)
 - 처음 합의한 "모두 검토 후 수동"을 신뢰도 기반 3등급으로 바꿨다. 모두 수동은 혼자 운영할 때 검토가 밀려 보안 수정까지 놓치기 쉽기 때문이다.
