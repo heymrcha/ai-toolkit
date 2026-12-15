@@ -63,13 +63,21 @@ claude_plugins:
     install: claude plugin marketplace add "revfactory/harness#<sha>" --scope user && claude plugin install harness@harness-marketplace --scope user
     review: Hook·MCP·스크립트 없음. 문서형 Skill 2개(harness, evolve). 제품의 .claude/agents, .claude/skills, CLAUDE.md에만 기록
     note: Claude Code 전용. 릴리스 태그가 없어 plugin.json 2.1.0 기준. 릴리스 커밋 928de2c 이후 변경은 문서용 영상 1개뿐
-  - name: product, ai-shipping, agent-teams, agent-harness, app-stack, work-humanizer
+  - name: product, ai-shipping, agent-teams
     marketplace: product-engineering
     repo: phuryn/product-engineering
-    sha: cea779f703f4d57a54ece91a3b1a03bd96da7555
-    scope: project (~/workspace/plugins-marketplace)
+    version: v1.48.1
+    sha: 50b2873e4e0507c175833694c723adc2ebfd133f
+    scope: user
     tier: tier2-pinned
-    note: 6단계에서 전역 설치 예정
+    installed: 2026-12-15
+    install: claude plugin marketplace add "phuryn/product-engineering#<sha>" --scope user && claude plugin install <name>@product-engineering --scope user
+    review: 세션 시작 시 자동 실행되는 Hook·MCP 없음. Python·Node 스크립트는 해당 Skill 사용 시에만 실행
+    excluded:
+      agent-harness: Harness v2와 역할 중복
+      app-stack: Clerk·Netlify 전제. 스택이 맞는 제품에서만 프로젝트 범위로 설치 (marketplace는 같은 SHA로 선언)
+      work-humanizer: 제품 개발과 무관하고 문서 작성 시 원치 않게 실행될 수 있음
+    note: ~/workspace/plugins-marketplace의 프로젝트 범위 설치 6종과 marketplace 선언은 제거함
 
 codex_plugins:
   - name: openai-bundled, openai-primary-runtime 계열
