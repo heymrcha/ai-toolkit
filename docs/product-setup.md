@@ -79,6 +79,13 @@
 5. `.claude/settings.json`을 커밋한다. 클라우드 세션도 이 선언을 쓴다.
 6. 전역 SHA를 올리면 이 선언도 같이 올린다.
 
+## 로컬 로딩 확인 방법
+
+모델에게 어떤 지침이 적용 중인지 묻지 않고, 새 세션의 기록으로 확인한다.
+
+- Claude Code: 대화형이면 `/memory`. headless면 제품 폴더에서 `command claude -p "ok"`를 실행한 뒤 `~/.claude/projects/<경로>/` 최신 jsonl의 `attachment.type == "instructions"` 항목에서 `files` 목록을 본다. `CLAUDE.md`와 import된 `AGENTS.md`가 있어야 한다. HTML 주석은 제거되어 기록되지 않는다.
+- Codex: 제품 폴더에서 `codex exec "ok"`를 실행한 뒤 `~/.codex/sessions/YYYY/MM/DD/` 최신 rollout에서 제품 제목과 `core-source: ai-toolkit <sha>`를 찾는다.
+
 ## 클라우드 세션
 
 - Claude Code on the web과 Codex Cloud는 저장소의 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`만 읽는다고 보고 준비한다. 로컬의 `~/.claude`, `~/.codex`, symlink된 Skills는 쓸 수 없다.

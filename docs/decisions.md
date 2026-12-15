@@ -36,3 +36,10 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
   - tier3-batch: 문서형 Skills. SHA 고정, 월 1회 일괄 점검.
 - `settings.json`의 `extraKnownMarketplaces`에 `autoUpdate`를 명시했다. 외부 marketplace에 `source.ref`(SHA)를 넣으면 기존 등록과 source가 달라져 Plugin이 로딩되지 않으므로, SHA 고정은 marketplace 재등록이 필요하다.
 - 점검은 `scripts/check-updates.sh`로 한다. 읽기 전용이며, 실행되는 파일(Hook·MCP·스크립트·plugin.json 등)이 바뀐 자산을 "검토 필요"로 표시한다. 업데이트는 검토 후 수동으로 하고 `sources.yaml`의 SHA를 갱신한다.
+
+## 2026-12-15: 8단계 로컬 검증 (`~/My-Product/sample`)
+
+- Claude Code: 새 세션 기록에 전역 `CLAUDE.md`, 공통 `AGENTS.md`, `rules/context7.md`, 제품 `CLAUDE.md`, 제품 `AGENTS.md`가 로딩됨. 핵심 영역은 전역과 제품에서 두 번 읽힘(의도한 동작).
+- Codex: 새 세션 rollout에 공통 지침, 제품 지침, `core-source: ai-toolkit 3fc5299`가 기록됨.
+- app-stack 프로젝트 범위 설치: `docs/product-setup.md` 절차대로 같은 SHA 선언 후 설치하니 sample에서만 Skill 12개 로딩, 경고 0건. 다른 폴더에서는 로딩되지 않음. 검증 후 제거함.
+- 발견: shrimp-task-manager MCP의 `DATA_DIR`이 상대 경로여서 세션을 시작한 폴더마다 `shrimp_data/`가 생긴다. 처리 방식은 별도로 정한다.
