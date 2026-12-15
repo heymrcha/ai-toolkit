@@ -1,0 +1,25 @@
+# 외부 저장소 clone 원본: sources.yaml과 scripts로 재현하므로 추적하지 않는다
+external/
+
+# 라이선스가 없어 public 저장소에 재배포할 수 없는 로컬 전용 자산
+local/
+
+# 로컬 도구 작업 데이터
+shrimp_data/
+
+# 비밀정보
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+*.local
+*.local.*
+
+# OS / 에디터
+.DS_Store
+*.swp
+.vscode/
+.idea/
