@@ -100,3 +100,11 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - `gh`는 샌드박스 안에서 동작하지 않는다. 전역 `Read` 차단 규칙이 샌드박스에도 적용돼 `~/.config/gh/hosts.yml`을 못 읽고, 그 규칙을 빼도 macOS 샌드박스가 Go 도구의 인증서 검증을 막는다(`x509: OSStatus -26276`). 공식 권장대로 `excludedCommands: ["gh *"]`로 `gh`만 샌드박스 밖에서 실행하게 했고, 차단 규칙은 원래대로 되돌렸다.
 - `gh` 예외는 `gh`로 시작하는 단독 명령에만 적용된다. `gh ... && ...`처럼 이어 붙이면 샌드박스 안에서 실행돼 실패하므로 `gh`는 따로 실행한다.
 - 적용 범위(sample 유지, 제품 템플릿, 전역)는 사용 경험을 보고 정한다.
+
+## 2026-12-16: 데스크톱 앱 로컬 세션 확인 (`sample`)
+
+- 두 앱을 다시 시작한 뒤 `sample`을 Local로 열고 짧은 작업을 보냈다. 판단은 응답 내용이 아니라 세션 기록으로 했다.
+- Claude 데스크톱 앱(Code 탭): 실행 주체 `claude-desktop`, 2.1.347(CLI와 같음). 전역 `CLAUDE.md`, `instructions/AGENTS.md`, sample의 `CLAUDE.md`·`AGENTS.md`가 모두 로드됐고 권한 모드는 `auto`였다. 샌드박스 안내가 주입돼 `settings.local.json`을 읽는 것도 확인했다. 실제 도메인 차단 동작은 시험하지 않았다.
+- Codex 데스크톱 앱: 실행 주체 `Codex Desktop`, 앱 내장 0.178.0-alpha.5(터미널 CLI 0.177.4와 다름). 전역 지침과 sample AGENTS.md가 주입됐고, 신뢰 설정대로 `workspace-write`(네트워크 꺼짐)로 시작했다. Skill 목록에 `diagram-design`과 `design-gym`이 있었다.
+- Codex 앱은 Worktree·Cloud 모드에서 작업 경로가 달라져 신뢰 설정이 적용되지 않으므로 로컬 작업은 Local로 연다.
+- Codex 앱은 CLI와 별도 버전을 쓰므로 월간 점검 때 두 버전을 함께 기록한다.
