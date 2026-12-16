@@ -112,6 +112,7 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 ## 2026-12-16: Serena MCP 버전 고정
 
 - Serena는 claude.ai 계정 동기화로 설치된 공식 marketplace Plugin이지만, 실행 정의가 `uvx --from git+https://github.com/oraios/serena`라서 실제로는 외부 저장소의 main을 버전 고정 없이 받아 실행한다. 그래서 tier1-auto가 아니라 tier2-pinned로 분류한다.
-- 계속 쓰되 최신 릴리스 v2.1.0(`5e4f5cd`)으로 고정하기로 했다. 기록 시점에 실행 중이던 코드는 main `15c49a3`(v2.1.0보다 91커밋 앞섬)이다.
-- 고정 방법: 동기화 Plugin을 끄고 같은 이름의 사용자 범위 MCP 서버를 `git+https://github.com/oraios/serena@<sha>`로 등록한다. 외부 원본(Plugin 정의)은 수정하지 않는다. 적용 전까지 sources.yaml에 `status: 고정 적용 대기`로 표시한다.
+- 처음에는 최신 릴리스 v2.1.0(`5e4f5cd`)으로 고정하려 했으나, 그동안 실행된 main이 남긴 `~/.serena/news_read.pkl`을 v2.1.0이 읽지 못해 시작에 실패했다. 그래서 그때까지 실행되던 main `15c49a3`(2.1.1.dev0)으로 고정했다.
+- 적용: 동기화 Plugin `serena@synced`를 비활성화하고(`/plugin`에서 끈 것이 반영되지 않아 `claude plugin disable serena@synced --scope user`로 다시 끔), 사용자 범위 MCP 서버 `serena`를 `git+https://github.com/oraios/serena@15c49a3...`로 등록했다. 외부 원본(Plugin 정의)은 수정하지 않았다. `claude mcp list`에서 연결 성공을 확인했다.
+- 다음 세션에서 확인할 것: 동기화 Plugin이 다시 켜지지 않았는지, 도구가 `mcp__serena__*` 이름으로 노출되는지.
 - 대시보드 탭이 세션마다 열리던 문제는 `~/.serena/serena_config.yml`의 `web_dashboard_open_on_launch: false`로 해결했다. 대시보드 자체는 켜 둔다.
