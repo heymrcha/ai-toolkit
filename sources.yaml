@@ -6,7 +6,7 @@
 #   tier3-batch   : 마크다운 위주 Skills. SHA 고정, 월 1회 정기 점검 후 일괄 업데이트
 #   local         : 라이선스 미확인 등으로 Git 추적에서 제외한 로컬 자산
 
-updated: 2026-12-15
+updated: 2026-12-16
 
 claude_plugins:
   - name: vercel
@@ -107,6 +107,19 @@ claude_plugins:
       pm-toolkit: 이력서·NDA·개인정보처리방침·문법 점검으로 제품 개발과 거리가 있음
     overlap: beachhead-segment, competitor-analysis, growth-loops, market-segments, value-proposition은 product@product-engineering과 같은 이름. product 쪽(더 새로운 판)을 우선 사용
     note: Codex에도 같은 SHA로 설치 (codex_plugins 참고)
+  - name: serena
+    marketplace: claude-plugins-official (claude.ai 계정 동기화로 설치됨)
+    repo: oraios/serena
+    version: v2.1.0
+    sha: 5e4f5cd173c7ff3eed37ee3f1de6c266b937c5dc
+    license: GPL-3.0-or-later (Serena 본체), MIT (SolidLSP 구성요소)
+    scope: user
+    tier: tier2-pinned
+    status: 고정 적용 대기 (2026-12-16 결정)
+    review: 세션 시작 시 MCP 서버가 자동 실행됨(uvx로 GitHub 코드 설치·실행). LSP 기반 심볼 탐색·편집, 프로젝트 메모리(.serena/memories), 웹 대시보드(127.0.0.1)
+    caution: 공식 Plugin 정의가 `uvx --from git+https://github.com/oraios/serena`로 버전을 고정하지 않아 실행 시점의 main을 받는다. 2026-12-16 실행 중인 코드는 main 15c49a3(2.1.1.dev0, v2.1.0보다 91커밋 앞섬)
+    pin_plan: 동기화 Plugin을 끄고 `claude mcp add --scope user serena -- uvx --from git+https://github.com/oraios/serena@<sha> serena start-mcp-server`로 대체. 도구 이름이 mcp__plugin_serena_serena__* 에서 mcp__serena__* 로 바뀜
+    config: ~/.serena/serena_config.yml에서 web_dashboard_open_on_launch=false (대시보드는 켜 둔 채 탭 자동 열기만 끔)
 
 codex_plugins:
   - name: openai-bundled, openai-primary-runtime 계열

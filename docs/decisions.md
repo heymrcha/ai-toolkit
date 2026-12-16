@@ -108,3 +108,10 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - Codex 데스크톱 앱: 실행 주체 `Codex Desktop`, 앱 내장 0.178.0-alpha.5(터미널 CLI 0.177.4와 다름). 전역 지침과 sample AGENTS.md가 주입됐고, 신뢰 설정대로 `workspace-write`(네트워크 꺼짐)로 시작했다. Skill 목록에 `diagram-design`과 `design-gym`이 있었다.
 - Codex 앱은 Worktree·Cloud 모드에서 작업 경로가 달라져 신뢰 설정이 적용되지 않으므로 로컬 작업은 Local로 연다.
 - Codex 앱은 CLI와 별도 버전을 쓰므로 월간 점검 때 두 버전을 함께 기록한다.
+
+## 2026-12-16: Serena MCP 버전 고정
+
+- Serena는 claude.ai 계정 동기화로 설치된 공식 marketplace Plugin이지만, 실행 정의가 `uvx --from git+https://github.com/oraios/serena`라서 실제로는 외부 저장소의 main을 버전 고정 없이 받아 실행한다. 그래서 tier1-auto가 아니라 tier2-pinned로 분류한다.
+- 계속 쓰되 최신 릴리스 v2.1.0(`5e4f5cd`)으로 고정하기로 했다. 기록 시점에 실행 중이던 코드는 main `15c49a3`(v2.1.0보다 91커밋 앞섬)이다.
+- 고정 방법: 동기화 Plugin을 끄고 같은 이름의 사용자 범위 MCP 서버를 `git+https://github.com/oraios/serena@<sha>`로 등록한다. 외부 원본(Plugin 정의)은 수정하지 않는다. 적용 전까지 sources.yaml에 `status: 고정 적용 대기`로 표시한다.
+- 대시보드 탭이 세션마다 열리던 문제는 `~/.serena/serena_config.yml`의 `web_dashboard_open_on_launch: false`로 해결했다. 대시보드 자체는 켜 둔다.
