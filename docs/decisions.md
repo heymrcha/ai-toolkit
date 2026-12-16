@@ -92,3 +92,11 @@ docs/context/의 입력 문서 이후 대화에서 확정한 결정을 기록한
 - Codex 공통 Skills: Diagram Design을 Codex에도 공식 Codex Plugin으로 설치하고 Claude Code와 같은 SHA(`8a6398c`)에 고정했다. Design Gym은 원본(`local/`)을 그대로 두고 `~/.agents/skills/design-gym`에 symlink를 걸었다. 새 Codex 세션의 Skill 목록에 `diagram-design:diagram-design`과 `design-gym`이 모두 나타났다.
 - marketplace SHA 고정: Claude Code의 `devfast`(whiteboard, `5f6de15`)와 `diagram-design`(`8a6398c`), Codex의 `devfast`를 같은 SHA로 다시 등록했다. `marketplace update`를 실행해도 검토 없이 최신으로 바뀌지 않는다. 버전은 바뀌지 않았고, Codex whiteboard는 원래대로 비활성 상태를 유지했다. 새 세션 검증: Claude 경고 0건, diagram-design Skill 로딩, whiteboard MCP 연결 성공. Codex는 diagram-design만 노출되고 whiteboard는 노출되지 않았다.
 - 월간 점검 알림: Google Calendar에 매월 첫째 월요일 09:30 반복 일정("ai-toolkit 외부 자산 월간 점검")을 만들었다. 설명에 `check-updates.sh` 실행부터 기록까지의 순서를 적었다. 공식 marketplace(tier1-auto)는 도구가 스스로 업데이트하므로 대상이 아니고, tier2-pinned와 tier3-batch는 이 점검이 없으면 갱신되지 않는다.
+
+## 2026-12-16: Claude 샌드박스 시험 (`sample`)
+
+- `sample/.claude/settings.local.json`(Git 제외)에만 샌드박스를 켰다. 쓰기는 저장소 폴더, 네트워크는 github.com·api.github.com·npm 레지스트리, 로컬 서버 허용, 인증정보 경로 읽기 차단.
+- 새 세션 결과: 저장소 안 쓰기 허용, 홈 폴더 쓰기 차단, 인증 파일과 `~/.ssh` 읽기 차단, 허용 도메인 접속 성공, 그 밖의 도메인 차단, 인증이 필요한 `git fetch` 성공, 로컬 서버 성공.
+- `gh`는 샌드박스 안에서 동작하지 않는다. 전역 `Read` 차단 규칙이 샌드박스에도 적용돼 `~/.config/gh/hosts.yml`을 못 읽고, 그 규칙을 빼도 macOS 샌드박스가 Go 도구의 인증서 검증을 막는다(`x509: OSStatus -26276`). 공식 권장대로 `excludedCommands: ["gh *"]`로 `gh`만 샌드박스 밖에서 실행하게 했고, 차단 규칙은 원래대로 되돌렸다.
+- `gh` 예외는 `gh`로 시작하는 단독 명령에만 적용된다. `gh ... && ...`처럼 이어 붙이면 샌드박스 안에서 실행돼 실패하므로 `gh`는 따로 실행한다.
+- 적용 범위(sample 유지, 제품 템플릿, 전역)는 사용 경험을 보고 정한다.
