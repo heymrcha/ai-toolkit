@@ -56,7 +56,7 @@ claude_plugins:
     sha: 5f6de15201b5c6d27c55cf39c254578de24ad33b
     scope: user
     tier: tier2-pinned
-    note: autoUpdate=false. settings의 source.ref 고정은 미적용 (marketplace 재등록 필요)
+    note: autoUpdate=false, marketplace source.ref를 SHA로 고정(2026-12-16 재등록)
   - name: diagram-design
     marketplace: diagram-design
     repo: cathrynlavery/diagram-design
@@ -64,7 +64,7 @@ claude_plugins:
     sha: 8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
     scope: user
     tier: tier2-pinned
-    note: autoUpdate=false. settings의 source.ref 고정은 미적용 (marketplace 재등록 필요)
+    note: autoUpdate=false, marketplace source.ref를 SHA로 고정(2026-12-16 재등록)
   - name: harness
     marketplace: harness-marketplace
     repo: revfactory/harness
@@ -117,8 +117,10 @@ codex_plugins:
     tier: tier1-auto
   - name: whiteboard
     marketplace: devfast
+    repo: devdotfast/whiteboard
+    sha: 5f6de15201b5c6d27c55cf39c254578de24ad33b
     tier: tier2-pinned
-    note: Codex에서는 비활성화 상태
+    note: Codex에서는 비활성화 상태. marketplace를 SHA로 고정(2026-12-16 재등록)
   - name: pm-product-discovery, pm-product-strategy, pm-execution, pm-market-research, pm-data-analytics, pm-go-to-market, pm-marketing-growth
     marketplace: pm-skills
     repo: phuryn/pm-skills
